@@ -33,12 +33,6 @@ Mật khẩu chung: `123`
 | `giamsat` | Trọng tài / Giám sát |
 | `nvve` | Nhân viên vé |
 
-## Nguồn và giấy phép
-Sân 3D trong `san.html` là [StadiView](https://github.com/thebuggeddev/football-stadium) của thebuggeddev, không phải do nhóm tự làm.
-
-Required Notice: Copyright 2026 thebuggeddev. Contact: <thebuggeddev@gmail.com>. Creator: <https://x.com/thebuggeddev>
-
-Giấy phép: [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
 
 ## Lưu ý
 Dự án học tập, không liên quan đến Premier League. Dữ liệu là mô phỏng, không có thanh toán thật.
