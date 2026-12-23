@@ -2,7 +2,8 @@
 
 Đồ án IE103: hệ thống quản lý sự kiện bóng đá.
 
-## 👉 [Xem demo](https://trkhanghuy.github.io/NgoaiHangEm/)
+## 👉 [Xem demo](https://trkhanghuy.github.io/NgoaiHangEm/)<img width="2636" height="2054" alt="demo" src="https://github.com/user-attachments/assets/92d04c44-fbe9-450f-b0b2-f0531c95d9e9" />
+
 - [Trang quản trị](https://trkhanghuy.github.io/NgoaiHangEm/admin.html)
 
 ## Chức năng
