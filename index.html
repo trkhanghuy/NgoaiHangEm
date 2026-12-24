@@ -6,8 +6,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap">
 <style>
 /* trang sáng, khung tím đậm, điểm nhấn hồng và xanh neon */
-:root{color-scheme:light;--bg:#f2f3f8;--card:#fff;--ink:#171a35;--mute:#646a8a;--night:#37003c;--coral:#e0196e;--teal:#00e58a;--sun:#ffc23d;--line:#dfe1ee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+:root{color-scheme:light;--bg:#f2f3f8;--card:#fff;--ink:#171a35;--mute:#646a8a;--night:#24002b;--coral:#ff2882;--teal:#00ff85;--sun:#ffc23d;--line:#dfe1ee}
+*{box-sizing:border-box}body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
 h1,h2,h3,.num{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0 0 10px;text-wrap:balance}
 h2{font-size:32px}h3{font-size:22px}.wrap{max-width:1100px;margin:auto;padding:0 16px}
 header{background:var(--night);color:#fff;position:sticky;top:0;z-index:5}
@@ -30,9 +30,10 @@ button{background:var(--night);color:#fff;border:0;font-weight:600;cursor:pointe
 .tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}.tools button{background:rgba(255,255,255,.92);color:var(--night);min-width:44px}
 .seatcard{position:absolute;left:12px;top:12px;width:230px;background:rgba(55,0,60,.9);color:#fff;border:1px solid var(--teal);border-radius:12px;padding:10px;font-size:13px}.seatcard img{display:block;width:100%;border-radius:8px;margin:6px 0}.seatcard b{font:800 20px "Barlow Condensed",sans-serif}
 @media(max-width:600px){.seatcard{width:160px}}
+#sanbox{margin-bottom:14px}#sanbox iframe{display:block;width:100vw;margin-left:calc(50% - 50vw);height:max(640px,calc(100vh - 110px));border:0;background:#1c0022}#sanbox a{color:inherit}
 </style></head><body>
-<header><div class="wrap"><div class="logo">NGOẠI HẠNG <b>EM</b></div><nav id="nav"></nav><a href="admin.html" style="margin-left:auto;background:#e0196e;color:#fff;text-decoration:none;padding:6px 12px;border-radius:20px;font-weight:600;font-size:13px">Quản trị IE103</a></div></header>
-<main class="wrap"><p class="mute">Demo bài tập nhóm, giải Ngoại hạng Em không liên quan đến Premier League. Lịch, kết quả, cầu thủ, trọng tài và giá vé đều là mô phỏng, không có thanh toán thật.</p><div id="stage" class="stage"><div class="over" id="over"></div><div class="seatcard" id="seatcard" hidden></div><div class="tools"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zhome" aria-label="Về toàn cảnh">⌂</button><button id="night">Ngày</button></div></div><div id="view"></div></main>
+<header><div class="wrap"><div class="logo">NGOẠI HẠNG <b>EM</b></div><nav id="nav"></nav><a href="admin.html" style="margin-left:auto;background:#ff2882;color:#fff;text-decoration:none;padding:6px 12px;border-radius:20px;font-weight:600;font-size:13px">Quản trị IE103</a></div></header>
+<main class="wrap"><p class="mute">Demo bài tập nhóm, giải Ngoại hạng Em không liên quan đến Premier League. Lịch, kết quả, cầu thủ, trọng tài và giá vé đều là mô phỏng, không có thanh toán thật.</p><div id="stage" class="stage"><div class="over" id="over"></div><div class="seatcard" id="seatcard" hidden></div><div class="tools"><button id="zin" aria-label="Phóng to">+</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zhome" aria-label="Về toàn cảnh">⌂</button><button id="night">Ngày</button></div></div><div id="sanbox"><h2 id="next"></h2><iframe id="san" title="Sân 3D" allowfullscreen></iframe><p class="mute">Sân 3D: <a href="https://github.com/thebuggeddev/football-stadium">StadiView</a> © 2026 thebuggeddev, PolyForm Noncommercial 1.0.0, đã chỉnh sửa. <a href="san.html">Mở toàn màn hình</a></p></div><div id="view"></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 "use strict";
@@ -137,7 +138,7 @@ function init3d(){try{const R=new THREE.WebGLRenderer({antialias:true});R.setPix
   men.forEach((m,i)=>m.g.position.set(m.x+Math.sin(s*.7+i*2)*.7,0,m.z+Math.cos(s*.9+i*3)*.6));ball.position.set(Math.sin(s*.6)*6.5,.17+Math.abs(Math.sin(s*5))*.3,Math.sin(s*1.1)*4);
   if(pov!=null){const q=SEATS[pov],base=Math.atan2(-q.x,-q.z)+three.yaw,dist=Math.hypot(q.x,q.z);want.set(q.x*.985,q.y+.75,q.z*.985);const down=Math.atan2(want.y,dist)*.9+three.pitch*-1;goal.set(want.x+Math.sin(base)*dist,want.y-Math.tan(down)*dist,want.z+Math.cos(base)*dist)}
   else{if(view!='ve'&&!three.drag&&!still)three.a+=.0018;const k=Math.max(1,1.4/C.aspect)*three.d;want.set(k*Math.sin(three.a)*Math.cos(three.p),k*Math.sin(three.p),k*Math.cos(three.a)*Math.cos(three.p));goal.set(0,0,0)}
-  const f=first||still||three.drag?1:.07;first=false;at.lerp(want,f);look.lerp(goal,f);C.position.copy(at);C.lookAt(look);R.render(S,C);requestAnimationFrame(loop)})();
+  const f=first||still||three.drag?1:.07;first=false;at.lerp(want,f);look.lerp(goal,f);C.position.copy(at);C.lookAt(look);if(w)R.render(S,C);requestAnimationFrame(loop)})();
  }catch(e){$('stage').insertAdjacentHTML('afterbegin','<p style="color:#fff;padding:20px">Trình duyệt không hiển thị được 3D. Hãy dùng nút "Chọn 1 ghế trống".</p>')}}
 function paint(){if(!three)return;const sold=soldSet(seatMatch),c=new THREE.Color(),o=new THREE.Object3D(),base={'Bắc':0xff5c9d,'Nam':0xff5c9d,'Đông':0x00d98a,'Tây':0xffc23d},shirt=[0xe0196e,0xffffff,0x04c8ff,0xffc23d,0x8a5cff,0x2b2b45];
  SEATS.forEach((q,i)=>{const isS=isSold(seatMatch,i,sold),sel=selected.has(i);
@@ -181,8 +182,9 @@ const need=()=>{const m=matches[$('am').value],d=discipline(),k=$('ak').value;$(
 const evs=()=>$('evs').innerHTML=draft.map(e=>`<div>${e.min}' ${({G:'Bàn thắng',Y:'Thẻ vàng',R:'Thẻ đỏ',S:'Thay người'})[e.k]}: ${esc(players[e.p].name)} (${nm(players[e.p].team)})</div>`).join('');
 function render(){const h=location.hash.slice(1),nv=TABS[h]?h:'trang-chu';if(nv!=view){selected.clear();hold=0}view=nv;pov=null;
  $('nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<a href="#${k}" class="${k==view?'on':''}">${v}</a>`).join('');
- $('stage').style.display=view=='ve'||view=='trang-chu'?'':'none';$('view').innerHTML=V[view]();
- const m=matches.find(x=>!x.done);$('over').innerHTML=view=='trang-chu'&&m?`<h1>${nm(m.h)} - ${nm(m.a)}</h1>Vòng ${m.r} · ${m.date} ${m.time} · Sân ${nm(m.venue)}`:'';
+ $('stage').style.display=view=='ve'?'':'none';$('sanbox').hidden=view!='trang-chu';
+ if(view=='trang-chu'){if(!$('san').src)$('san').src='san.html'}else $('san').removeAttribute('src');$('view').innerHTML=V[view]();
+ const m=matches.find(x=>!x.done);$('next').textContent=m?`${nm(m.h)} - ${nm(m.a)} · Vòng ${m.r} · ${m.date} ${m.time}`:'';
  paint();cart();draft=[];if($('am'))need()}
 document.addEventListener('change',e=>{const i=e.target.id;if(i=='round'){round=+e.target.value;render()}if(i=='team'){teamSel=+e.target.value;render()}if(i=='sm'){seatMatch=+e.target.value;selected.clear();hold=0;setPov(null);paint();cart()}if(i=='am'){draft=[];evs();need()}if(i=='rm'){const m=matches[e.target.value];$('rd').value=m.date;$('rt').value=m.time;$('rv').value=m.venue;$('rr').value=m.ref}});
 document.addEventListener('click',e=>{const i=e.target.id;
