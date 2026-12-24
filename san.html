@@ -1,7 +1,7 @@
-<!--
 <!-- Sân 3D: StadiView, Copyright 2026 thebuggeddev, https://github.com/thebuggeddev/football-stadium
 Required Notice: Copyright 2026 thebuggeddev. Contact: <thebuggeddev@gmail.com>. Creator: <https://x.com/thebuggeddev>
 License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/noncommercial/1.0.0 -->
+<!--
   StadiView is a procedural 3D stadium seat preview experience.
   Copyright 2026 thebuggeddev
   Community license is PolyForm Noncommercial 1.0.0. See LICENSE.md.
@@ -17,7 +17,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
       content="Explore a fully procedural 3D football stadium and preview the match from thousands of individual seats."
     />
     <meta name="author" content="thebuggeddev" />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#1c0022" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="StadiView. Experience every seat" />
     <meta
@@ -27,15 +27,15 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
     <meta name="twitter:card" content="summary" />
     <style>
       :root {
-        --paper: #f4eee0;
+        --paper: #f7f3f9;
         --paper-2: #ffffff;
-        --ink: #141414;
-        --dim: #5c564c;
-        --yellow: #ffd23f;
-        --blue: #3d6dff;
-        --green: #2fd573;
-        --pink: #ff5d8f;
-        --cyanink: #39c4ff;
+        --ink: #2b0030;
+        --dim: #6b5570;
+        --yellow: #00ff85;
+        --blue: #7b2cff;
+        --green: #00e676;
+        --pink: #ff2882;
+        --cyanink: #04f5ff;
         --shadow-lg: 7px 7px 0 var(--ink);
         --shadow-md: 4px 4px 0 var(--ink);
         --shadow-sm: 2.5px 2.5px 0 var(--ink);
@@ -54,7 +54,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
       body {
         height: 100%;
         overflow: hidden;
-        background: #05070d;
+        background: #1c0022;
         font-family: var(--font);
         color: var(--ink);
         -webkit-font-smoothing: antialiased;
@@ -163,7 +163,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         transition: background 0.15s;
       }
       .nav-links a:hover {
-        background: #e6dfcd;
+        background: #eadcf0;
       }
       .nav-links a.active {
         background: var(--yellow);
@@ -232,201 +232,6 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         font-weight: 900;
         color: #fff;
         box-shadow: var(--shadow-sm);
-      }
-      .support-btn {
-        height: 42px;
-        margin-left: 2px;
-        padding: 0 14px 0 11px;
-        border-radius: 11px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--ink);
-        background: var(--yellow);
-        border: 3px solid var(--ink);
-        box-shadow: var(--shadow-sm);
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: 900;
-        text-transform: uppercase;
-        letter-spacing: 0.035em;
-        white-space: nowrap;
-        transition:
-          transform 0.12s,
-          box-shadow 0.12s;
-      }
-      .support-btn:hover {
-        transform: translate(-1.5px, -1.5px);
-        box-shadow: 4px 4px 0 var(--ink);
-      }
-      .support-btn:active {
-        transform: translate(2px, 2px);
-        box-shadow: 0.5px 0.5px 0 var(--ink);
-      }
-      .support-btn svg {
-        width: 18px;
-        height: 18px;
-        flex: none;
-      }
-
-      /* ---------- support modal ---------- */
-      #support-modal {
-        position: fixed;
-        inset: 0;
-        z-index: 70;
-        display: grid;
-        place-items: center;
-        padding: 22px;
-        background: rgba(2, 4, 9, 0.72);
-        backdrop-filter: blur(7px);
-        -webkit-backdrop-filter: blur(7px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition:
-          opacity 0.22s ease,
-          visibility 0.22s ease;
-      }
-      #support-modal.show {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
-      .support-dialog {
-        position: relative;
-        width: min(590px, 100%);
-        max-height: min(760px, calc(100svh - 44px));
-        overflow-y: auto;
-        padding: 31px;
-        background: var(--paper);
-        border: 3px solid var(--ink);
-        border-radius: 16px;
-        box-shadow: 9px 9px 0 var(--ink);
-        transform: translateY(16px) rotate(-0.4deg) scale(0.98);
-        transition: transform 0.24s cubic-bezier(0.2, 0.9, 0.25, 1);
-      }
-      #support-modal.show .support-dialog {
-        transform: translateY(0) rotate(-0.4deg) scale(1);
-      }
-      .support-close {
-        position: absolute;
-        top: 15px;
-        right: 15px;
-        width: 38px;
-        height: 38px;
-        display: grid;
-        place-items: center;
-        border: 2.5px solid var(--ink);
-        border-radius: 9px;
-        background: var(--paper-2);
-        box-shadow: var(--shadow-sm);
-        font-size: 23px;
-        font-weight: 800;
-        line-height: 1;
-      }
-      .support-close:hover {
-        background: var(--pink);
-      }
-      .support-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        margin: 0 48px 14px 0;
-        padding: 6px 9px;
-        color: var(--ink);
-        background: var(--yellow);
-        border: 2px solid var(--ink);
-        border-radius: 7px;
-        box-shadow: var(--shadow-sm);
-        font-size: 10.5px;
-        font-weight: 900;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-      }
-      .support-dialog h2 {
-        max-width: 480px;
-        margin: 0 0 15px;
-        color: var(--ink);
-        font-size: clamp(27px, 5vw, 39px);
-        line-height: 0.98;
-        letter-spacing: -0.045em;
-      }
-      .support-dialog p {
-        color: var(--dim);
-        font-size: 14.5px;
-        font-weight: 650;
-        line-height: 1.55;
-      }
-      .support-dialog p + p {
-        margin-top: 12px;
-      }
-      .support-ideas {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-        margin: 19px 0;
-      }
-      .support-ideas span {
-        padding: 7px 9px;
-        color: var(--ink);
-        background: var(--paper-2);
-        border: 2px solid var(--ink);
-        border-radius: 7px;
-        font-family: var(--mono);
-        font-size: 10.5px;
-        font-weight: 800;
-        box-shadow: 2px 2px 0 var(--ink);
-      }
-      .support-note {
-        padding: 12px 13px;
-        color: var(--ink) !important;
-        background: #fff8dc;
-        border-left: 4px solid var(--yellow);
-        border-radius: 0 8px 8px 0;
-      }
-      .support-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-top: 22px;
-      }
-      .support-paypal,
-      .support-later {
-        min-height: 46px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 3px solid var(--ink);
-        border-radius: 9px;
-        font-size: 12px;
-        font-weight: 900;
-        letter-spacing: 0.035em;
-        text-transform: uppercase;
-        text-decoration: none;
-      }
-      .support-paypal {
-        flex: 1;
-        gap: 8px;
-        padding: 0 17px;
-        color: var(--ink);
-        background: var(--yellow);
-        box-shadow: var(--shadow-md);
-      }
-      .support-paypal:hover {
-        transform: translate(-1.5px, -1.5px);
-        box-shadow: 6px 6px 0 var(--ink);
-      }
-      .support-paypal svg {
-        width: 17px;
-        height: 17px;
-      }
-      .support-later {
-        padding: 0 15px;
-        color: var(--ink);
-        background: var(--paper-2);
-      }
-      .support-later:hover {
-        background: #e6dfcd;
       }
 
       /* ---------- card base ---------- */
@@ -595,7 +400,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         width: 200px;
         height: 126px;
         border-radius: 8px;
-        background: #0b1020;
+        background: #24002b;
         border: 2.5px solid var(--ink);
       }
       .cam-btns {
@@ -711,7 +516,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         height: 150px;
         border-radius: 8px;
         display: block;
-        background: #0b1020;
+        background: #24002b;
         border: 2.5px solid var(--ink);
       }
 
@@ -792,7 +597,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
       }
       .seat-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr 1.35fr;
+        grid-template-columns: 0.8fr 0.8fr 1.7fr;
         gap: 8px;
         margin-bottom: 14px;
         border: 2.5px solid var(--ink);
@@ -809,12 +614,13 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         margin-bottom: 3px;
       }
       .seat-grid .cell .v {
-        font-size: 21px;
+        font-size: 18px;
         font-weight: 800;
         font-family: var(--mono);
       }
       .seat-grid .cell:last-child {
         text-align: right;
+        white-space: nowrap;
       }
       #p-price .unit {
         font-size: 11px;
@@ -827,7 +633,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         border-radius: 9px;
         overflow: hidden;
         margin-bottom: 14px;
-        background: #0b1020;
+        background: #24002b;
         border: 2.5px solid var(--ink);
         aspect-ratio: 16/9.6;
       }
@@ -1016,7 +822,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
           border-color 0.15s;
       }
       .dock-btn:hover {
-        background: #e6dfcd;
+        background: #eadcf0;
       }
       .dock-btn.active {
         background: var(--blue);
@@ -1075,7 +881,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         letter-spacing: 0.03em;
       }
       #bk-exit:hover {
-        background: #e6dfcd;
+        background: #eadcf0;
       }
       #bk-exit svg {
         width: 17px;
@@ -1254,41 +1060,6 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         .nav-actions .icon-btn {
           display: none;
         }
-        .support-btn {
-          width: 42px;
-          padding: 0;
-          justify-content: center;
-        }
-        .support-btn span {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          padding: 0;
-          margin: -1px;
-          overflow: hidden;
-          clip: rect(0, 0, 0, 0);
-          white-space: nowrap;
-          border: 0;
-        }
-        #support-modal {
-          padding: 14px;
-        }
-        .support-dialog {
-          max-height: calc(100svh - 28px);
-          padding: 25px 20px 21px;
-          box-shadow: 6px 6px 0 var(--ink);
-        }
-        .support-dialog h2 {
-          padding-right: 20px;
-        }
-        .support-actions {
-          align-items: stretch;
-          flex-direction: column;
-        }
-        .support-paypal,
-        .support-later {
-          width: 100%;
-        }
       }
       @media (prefers-reduced-motion: reduce) {
         * {
@@ -1301,11 +1072,11 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
   <body>
     <div id="loader" aria-live="polite">
       <svg viewBox="0 0 24 24" fill="none">
-        <path d="M12 2 21 7l-9 5-9-5 9-5Z" fill="#2f9bff" />
-        <path d="M3 12l9 5 9-5" stroke="#39c4ff" stroke-width="1.6" />
+        <path d="M12 2 21 7l-9 5-9-5 9-5Z" fill="#ff2882" />
+        <path d="M3 12l9 5 9-5" stroke="#04f5ff" stroke-width="1.6" />
         <path
           d="M3 17l9 5 9-5"
-          stroke="#39c4ff"
+          stroke="#04f5ff"
           stroke-width="1.6"
           opacity=".5"
         />
@@ -1322,11 +1093,11 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
     <nav>
       <div class="brand">
         <svg viewBox="0 0 24 24" fill="none">
-          <path d="M12 2 21 7l-9 5-9-5 9-5Z" fill="#2f9bff" />
-          <path d="M3 12l9 5 9-5" stroke="#39c4ff" stroke-width="1.6" />
+          <path d="M12 2 21 7l-9 5-9-5 9-5Z" fill="#ff2882" />
+          <path d="M3 12l9 5 9-5" stroke="#04f5ff" stroke-width="1.6" />
           <path
             d="M3 17l9 5 9-5"
-            stroke="#39c4ff"
+            stroke="#04f5ff"
             stroke-width="1.6"
             opacity=".5"
           />
@@ -1377,139 +1148,9 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
             <circle cx="18" cy="21" r="1.4" fill="currentColor" /></svg
           ><span class="badge">2</span>
         </button>
-        <button
-          class="support-btn"
-          id="support-trigger"
-          type="button"
-          aria-haspopup="dialog"
-          aria-controls="support-modal"
-          aria-label="Learn how to support StadiView"
-          title="Support more projects like StadiView. No pressure"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path d="M4 8h13v6.5A4.5 4.5 0 0 1 12.5 19h-4A4.5 4.5 0 0 1 4 14.5V8Z" />
-            <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 3v2M11 3v2M15 3v2" />
-          </svg>
-          <span>Support this project</span>
-        </button>
       </div>
     </nav>
 
-    <div id="support-modal" aria-hidden="true">
-      <section
-        class="support-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="support-title"
-        aria-describedby="support-description"
-      >
-        <button
-          class="support-close"
-          id="support-close"
-          type="button"
-          aria-label="Close support message"
-        >
-          ×
-        </button>
-        <div class="support-kicker">☕ What I want to build next</div>
-        <h2 id="support-title">This stadium is only the beginning.</h2>
-        <p id="support-description">
-          I want to take StadiView much further. I want real time seat previews while
-          you’re buying, photoreal venue captures with Gaussian splatting,
-          sunrise to sunset lighting, and richer atmosphere and match day
-          detail.
-        </p>
-        <div class="support-ideas" aria-label="Ideas for future versions">
-          <span>Real time ticket previews</span>
-          <span>Gaussian splatting</span>
-          <span>Sunrise → sunset</span>
-          <span>Movies &amp; cinemas</span>
-          <span>Concerts &amp; live events</span>
-        </div>
-        <p>
-          I’d also love to bring this same kind of experience to movie seats,
-          concerts, and all sorts of live events. The goal is to help people
-          feel a place before they book it.
-        </p>
-        <p>
-          I’m <strong>thebuggeddev</strong>. If this project made you smile and
-          you want to help me keep Claude Max Max Max alive so I can build all
-          of that, you can support the next experiment below 🥲😂
-        </p>
-        <p class="support-note">
-          Absolutely no pressure. I genuinely enjoy making these things, and
-          I’ll keep building with whatever tokens I get each day.
-        </p>
-        <div class="support-actions">
-          <a
-            class="support-paypal"
-            href="https://paypal.me/gunalesujata"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <path d="M4 8h13v6.5A4.5 4.5 0 0 1 12.5 19h-4A4.5 4.5 0 0 1 4 14.5V8Z" />
-              <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 3v2M11 3v2M15 3v2" />
-            </svg>
-            Fuel the next build
-          </a>
-          <button class="support-later" id="support-later" type="button">
-            Maybe later
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <section id="match" class="card" aria-label="Upcoming match">
-      <div class="eyebrow">INTERNATIONAL FRIENDLY</div>
-      <div class="teams">
-        <div class="team">
-          <div class="flag arg" role="img" aria-label="Argentina flag"></div>
-          <div class="name">ARGENTINA</div>
-        </div>
-        <div class="vs">VS</div>
-        <div class="team">
-          <div class="flag esp" role="img" aria-label="Spain flag"></div>
-          <div class="name">SPAIN</div>
-        </div>
-      </div>
-      <div class="meta">
-        <div class="row">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <rect x="3" y="5" width="18" height="16" rx="2" />
-            <path d="M8 3v4M16 3v4M3 10h18" /></svg
-          >Demo fixture <span class="dot">·</span> 8:30 PM
-        </div>
-        <div class="row">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" />
-            <circle cx="12" cy="10" r="2.6" /></svg
-          >Metropolitano Stadium, Madrid
-        </div>
-      </div>
-    </section>
 
     <section id="camcard" class="card" aria-label="Camera controls">
       <header>
@@ -1607,7 +1248,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
           <div class="cell">
             <div class="k">Price</div>
             <div class="v" id="p-price">
-              €168 <span class="unit">/seat</span>
+              168.000&nbsp;đ
             </div>
           </div>
         </div>
@@ -1732,20 +1373,6 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         </svg>
       </button>
       <button class="dock-btn active" id="d-3d" aria-pressed="true">3D</button>
-      <button class="dock-btn" id="d-vr" aria-label="VR mode">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3.6a2 2 0 0 1-1.6-.8l-.6-.8a2 2 0 0 0-3.2 0l-.6.8a2 2 0 0 1-1.6.8H5a2 2 0 0 1-2-2V8Z"
-          />
-          <circle cx="8.2" cy="11" r="1.2" fill="currentColor" />
-          <circle cx="15.8" cy="11" r="1.2" fill="currentColor" />
-        </svg>
-      </button>
       <div class="dock-sep"></div>
       <button class="dock-btn" id="d-zout" aria-label="Zoom out">−</button>
       <button class="dock-btn" id="d-zin" aria-label="Zoom in">+</button>
@@ -1778,7 +1405,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
 
     <div id="tip" aria-hidden="true">
       <div class="t1" id="tip1">Section · Row · Seat</div>
-      <div class="t2" id="tip2">€ pending</div>
+      <div class="t2" id="tip2">Đang tải giá</div>
     </div>
     <div id="toast" role="status"></div>
 
@@ -1797,52 +1424,6 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         "(prefers-reduced-motion: reduce)",
       ).matches;
       const TAU = Math.PI * 2;
-
-      /* ---------- support modal ---------- */
-      const supportModal = document.getElementById("support-modal");
-      const supportTrigger = document.getElementById("support-trigger");
-      const supportClose = document.getElementById("support-close");
-      const supportLater = document.getElementById("support-later");
-      let supportReturnFocus = null;
-
-      function openSupportModal() {
-        supportReturnFocus = document.activeElement;
-        supportModal.classList.add("show");
-        supportModal.setAttribute("aria-hidden", "false");
-        supportClose.focus();
-      }
-
-      function closeSupportModal() {
-        supportModal.classList.remove("show");
-        supportModal.setAttribute("aria-hidden", "true");
-        if (supportReturnFocus) supportReturnFocus.focus();
-      }
-
-      supportTrigger.addEventListener("click", openSupportModal);
-      supportClose.addEventListener("click", closeSupportModal);
-      supportLater.addEventListener("click", closeSupportModal);
-      supportModal.addEventListener("click", (event) => {
-        if (event.target === supportModal) closeSupportModal();
-      });
-      supportModal.addEventListener("keydown", (event) => {
-        event.stopPropagation();
-        if (event.key === "Escape") {
-          event.preventDefault();
-          closeSupportModal();
-          return;
-        }
-        if (event.key !== "Tab") return;
-        const focusable = [...supportModal.querySelectorAll("a, button")];
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      });
 
       /* ---------- deterministic rng ---------- */
       function mulberry32(a) {
@@ -1873,8 +1454,8 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
       renderer.toneMappingExposure = 1.12;
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x04060c);
-      scene.fog = new THREE.FogExp2(0x05070d, 0.0016);
+      scene.background = new THREE.Color(0x1c0022);
+      scene.fog = new THREE.FogExp2(0x1c0022, 0.0016);
 
       const camera = new THREE.PerspectiveCamera(
         50,
@@ -1884,7 +1465,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
       );
 
       /* ---------- lights ---------- */
-      scene.add(new THREE.HemisphereLight(0x35507e, 0x05070d, 0.55));
+      scene.add(new THREE.HemisphereLight(0x35507e, 0x1c0022, 0.55));
       scene.add(new THREE.AmbientLight(0x27314a, 0.35));
       const floodTargets = new THREE.Object3D();
       floodTargets.position.set(0, 0, 0);
@@ -2351,12 +1932,12 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
               "STADIVIEW",
               "EXPERIENCE EVERY SEAT",
               "MATCHDAY LIVE",
-              "ARGENTINA × SPAIN",
+              "NGOẠI HẠNG EM",
             ];
             let cx = 30;
             for (let i = 0; i < 8; i++) {
               const t = words[i % words.length];
-              x.fillStyle = i % 2 ? "#2f9bff" : "#9fd3ff";
+              x.fillStyle = i % 2 ? "#ff2882" : "#9fd3ff";
               x.fillText(t, cx, h / 2 + 2);
               cx += x.measureText(t).width + 120;
             }
@@ -2894,14 +2475,12 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
             x.textBaseline = "middle";
             let cx = 40;
             const words = [
-              "ARGENTINA VS SPAIN",
-              "INTERNATIONAL FRIENDLY",
-              "METROPOLITANO · MADRID",
-              "KICK OFF 8.30 PM",
+              "NGOẠI HẠNG EM",
+              "MATCHDAY LIVE",
             ];
             for (let i = 0; i < 8; i++) {
               const t = words[i % words.length];
-              x.fillStyle = i % 2 ? "#39c4ff" : "#dff0ff";
+              x.fillStyle = i % 2 ? "#04f5ff" : "#dff0ff";
               x.fillText(t, cx, h / 2 + 1);
               cx += x.measureText(t).width + 130;
             }
@@ -3133,70 +2712,6 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
 
       /* ---------- scoreboards (live score + match clock) ---------- */
       let drawScoreboard = () => {};
-      {
-        const cv = document.createElement("canvas");
-        cv.width = 1024;
-        cv.height = 512;
-        const ctx = cv.getContext("2d");
-        const sbTex = new THREE.CanvasTexture(cv);
-        sbTex.encoding = THREE.sRGBEncoding;
-        sbTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-        const f = getComputedStyle(document.body).fontFamily;
-        drawScoreboard = () => {
-          const w = cv.width,
-            h = cv.height,
-            x = ctx;
-          x.fillStyle = "#050b16";
-          x.fillRect(0, 0, w, h);
-          x.strokeStyle = "rgba(57,196,255,.5)";
-          x.lineWidth = 8;
-          x.strokeRect(8, 8, w - 16, h - 16);
-          x.textAlign = "center";
-          x.fillStyle = "#dff0ff";
-          x.font = "800 130px " + f;
-          x.fillText(
-            "ARG  " + score.home + " · " + score.away + "  ESP",
-            w / 2,
-            215,
-          );
-          x.fillStyle = "#39c4ff";
-          x.font = "700 60px " + f;
-          x.fillText(
-            score.minute < 90
-              ? "LIVE \u00b7 " + score.minute + "'"
-              : "FULL TIME",
-            w / 2,
-            335,
-          );
-          x.fillStyle = "#5b6a85";
-          x.font = "600 44px " + f;
-          x.fillText("INTERNATIONAL FRIENDLY", w / 2, 425);
-          sbTex.needsUpdate = true;
-        };
-        drawScoreboard();
-        const mat = new THREE.MeshBasicMaterial({
-          map: sbTex,
-          toneMapped: false,
-        });
-        [-1, 1].forEach((s) => {
-          const b = new THREE.Mesh(new THREE.PlaneGeometry(20, 10), mat);
-          b.position.set(s * 90.2, 38, 0);
-          b.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
-          scene.add(b);
-          const frame = new THREE.Mesh(
-            new THREE.BoxGeometry(0.8, 11, 21),
-            MAT.steelDark,
-          );
-          frame.position.set(s * 90.8, 38, 0);
-          scene.add(frame);
-          const hang = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.18, 0.18, 1.6, 6),
-            MAT.steel,
-          );
-          hang.position.set(s * 90.5, 44.2, 0);
-          scene.add(hang);
-        });
-      }
 
       /* ============================================================
    SEATS every seat generated mathematically with one InstancedMesh
@@ -3561,7 +3076,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
       const selGlow = new THREE.Sprite(
         new THREE.SpriteMaterial({
           map: glowSprite,
-          color: 0x39c4ff,
+          color: 0x04f5ff,
           transparent: true,
           opacity: 0,
           blending: THREE.AdditiveBlending,
@@ -3839,6 +3354,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
           ms || 2600,
         );
       }
+      const money = (p) => (p * 1000).toLocaleString("vi-VN") + "\u00a0đ";
       function showTip(x, y, info) {
         ui.tip1.textContent =
           "Section " +
@@ -3848,7 +3364,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
           " · Seat " +
           info.seat;
         ui.tip2.textContent = info.avail
-          ? "€" + info.price + " · " + info.score + "% view"
+          ? money(info.price) + " · " + info.score + "% view"
           : "Unavailable";
         ui.tip2.style.color = info.avail ? "" : "#8a8478";
         ui.tip.style.left =
@@ -3879,7 +3395,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         ui.pRow.textContent = info.row;
         ui.pSeat.textContent = info.seat;
         ui.pPrice.innerHTML =
-          "€" + info.price + ' <span class="unit">/seat</span>';
+          money(info.price);
         ui.pScore.textContent = "★ " + info.score + "% view";
         const b = TIER_BENEFITS[info.sec.tier];
         ui.benefits.forEach((el, k) => (el.textContent = b[k]));
@@ -4365,9 +3881,6 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
           3600,
         ),
       );
-      $("d-vr").addEventListener("click", () =>
-        toast("VR mode needs a WebXR headset. It is not in this build"),
-      );
       ui.d3d.addEventListener("click", () => {
         if (mode !== "orbit") return;
         userInteracted = true;
@@ -4560,7 +4073,7 @@ License: PolyForm Noncommercial 1.0.0 https://polyformproject.org/licenses/nonco
         x.stroke();
         x.beginPath();
         x.arc(px, py, 9, 0, TAU);
-        x.fillStyle = "#2f9bff";
+        x.fillStyle = "#ff2882";
         x.fill();
         x.beginPath();
         x.arc(px, py, 9, 0, TAU);
