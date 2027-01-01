@@ -587,7 +587,7 @@ BEGIN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Trận đấu hiện không mở bán vé.';
     END IF;
 
-    SET v_hold_until = IF(p_pay_immediately = 1, NULL, DATE_ADD(NOW(), INTERVAL 5 MINUTE));
+    SET v_hold_until = IF(p_pay_immediately = 1, NULL, DATE_ADD(NOW(), INTERVAL 10 MINUTE));
     SET p_order_code = CONCAT('ORD-', p_match_id, '-', UPPER(SUBSTRING(REPLACE(UUID(), '-', ''), 1, 8)));
     SET p_total_amount = 0.00;
 
@@ -684,7 +684,7 @@ BEGIN
         UPDATE tickets SET ticket_status = 'expired' WHERE order_id = p_order_id AND ticket_status = 'held';
         UPDATE ticket_orders SET payment_status = 'expired' WHERE order_id = p_order_id;
         COMMIT;
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Đơn hàng đã hết thời gian giữ ghế (5 phút).';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Đơn hàng đã hết thời gian giữ ghế (10 phút).';
     END IF;
 
     UPDATE ticket_orders

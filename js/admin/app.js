@@ -68,37 +68,23 @@
             ${menus.map((m) => `<a href="#${m.key}" data-action="nav" data-tab="${m.key}" class="${m.key === A.ui.currentTab ? "on" : ""}">${A.esc(m.label)}</a>`).join("")}
           </nav>
           <div class="side-foot">
-            <div class="user-chip">
-              <strong>${A.esc(user.fullName)}</strong>
-              <span>${A.esc(A.ROLE_LABELS[user.role])}</span>
-            </div>
-            <a href="index.html" class="btn-link alt" style="background:rgba(255,255,255,.12);color:#fff">Trang khán giả</a>
-            <button type="button" class="alt" data-action="logout" style="background:rgba(255,255,255,.15);color:#fff;border:0">Đăng xuất</button>
+            <a href="index.html" class="btn-link">Trang khán giả</a>
+            <button type="button" data-action="logout">Đăng xuất</button>
           </div>
         </aside>
         <main class="content">
           <div class="topbar">
-            <div>
-              <h1 style="margin:0">${A.esc(activeMenu ? activeMenu.label : "")}</h1>
-              <div class="mute">Vai trò hiện tại chỉ hiển thị các chức năng được phép theo ma trận phân quyền.</div>
+            <h1>${A.esc(activeMenu ? activeMenu.label : "")}</h1>
+            <div class="topbar-meta">
+              <span>Mùa giải: <strong>${A.esc(season.name)}</strong></span>
+              <span class="pill ${season.status === "completed" ? "" : "g"}">${A.SEASON_STATUS_LABELS[season.status]}</span>
+              <span>${A.esc(user.fullName)} · <strong>${A.esc(A.ROLE_LABELS[user.role])}</strong></span>
             </div>
-            <div class="row" style="margin:0">
-              <span class="season-tag">🏆 ${A.esc(season.name)} · <span class="pill ${season.status === "completed" ? "" : "g"}">${A.SEASON_STATUS_LABELS[season.status]}</span></span>
-            </div>
-          </div>
-
-          <div class="flow-strip">
-            <span class="flow-step ${A.ui.currentTab === "seasons" ? "active" : ""}">QT1 Tạo mùa & Duyệt đội</span>
-            <span class="flow-step ${A.ui.currentTab === "schedule" ? "active" : ""}">QT2 Lịch & Trọng tài</span>
-            <span class="flow-step ${A.ui.currentTab === "sales_setup" || A.ui.currentTab === "ticketing" ? "active" : ""}">QT3–4 Bán & Soát vé QR</span>
-            <span class="flow-step ${A.ui.currentTab === "teams" || A.ui.currentTab === "results" ? "active" : ""}">QT5 Đội hình & Kết quả</span>
-            <span class="flow-step ${A.ui.currentTab === "reports" ? "active" : ""}">QT6 Tổng kết mùa</span>
           </div>
 
           ${myNotifs.length ? `
-            <div class="card" style="padding:10px 14px;background:#faf8ff">
-              <div class="mute" style="font-weight:600;margin-bottom:4px">Thông báo mới nhất</div>
-              ${myNotifs.map((n) => `<div style="font-size:12.5px">• <strong>${A.esc(n.title)}:</strong> ${A.esc(n.body)}</div>`).join("")}
+            <div class="notif-box">
+              ${myNotifs.map((n) => `<div><strong>${A.esc(n.title)}:</strong> ${A.esc(n.body)}</div>`).join("")}
             </div>` : ""}
 
           ${bodyHtml}
@@ -114,10 +100,10 @@
     const password = String(fd.get("password") || "");
     const u = A.data.users.find((x) => x.username === username);
     if (!u || u.password !== password) {
-      return A.toast("Sai tài khoản hoặc mật khẩu.", "err");
+      return A.fieldError(form, "password", "Sai tài khoản hoặc mật khẩu");
     }
     if (u.locked) {
-      return A.toast("Tài khoản đã bị khóa. Vui lòng liên hệ Admin.", "err");
+      return A.fieldError(form, "username", "Tài khoản đã bị khóa");
     }
     A.setSession(u.id);
     A.ui.currentTab = "";
@@ -152,6 +138,7 @@
     const form = e.target.closest("form[data-form]");
     if (!form) return;
     e.preventDefault();
+    A.clearErrors(form);
     const key = "form:" + form.dataset.form;
     if (A.handlers[key]) A.handlers[key](form);
   });

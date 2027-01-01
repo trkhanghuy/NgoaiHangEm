@@ -497,6 +497,49 @@ BEGIN
      WHERE pds.season_id = p_season_id;
 END $$
 
+-- Thay trg_matches_au de dung quy tac ky luat IE103 (do=1 tran, 3 vang=1 tran)
+DROP TRIGGER IF EXISTS trg_matches_au $$
+CREATE TRIGGER trg_matches_au
+AFTER UPDATE ON matches
+FOR EACH ROW
+BEGIN
+    IF OLD.kickoff_time <> NEW.kickoff_time
+       OR OLD.stadium_id <> NEW.stadium_id
+       OR OLD.main_referee_id <> NEW.main_referee_id
+       OR OLD.status <> NEW.status
+       OR OLD.home_score <> NEW.home_score
+       OR OLD.away_score <> NEW.away_score THEN
+        INSERT INTO audit_logs (table_name, action_type, record_key, actor, old_data, new_data)
+        VALUES (
+            'matches',
+            'UPDATE',
+            CAST(NEW.match_id AS CHAR),
+            CURRENT_USER(),
+            JSON_OBJECT(
+                'kickoff_time', OLD.kickoff_time,
+                'stadium_id', OLD.stadium_id,
+                'main_referee_id', OLD.main_referee_id,
+                'status', OLD.status,
+                'home_score', OLD.home_score,
+                'away_score', OLD.away_score
+            ),
+            JSON_OBJECT(
+                'kickoff_time', NEW.kickoff_time,
+                'stadium_id', NEW.stadium_id,
+                'main_referee_id', NEW.main_referee_id,
+                'status', NEW.status,
+                'home_score', NEW.home_score,
+                'away_score', NEW.away_score
+            )
+        );
+    END IF;
+
+    IF NEW.status = 'finished' OR OLD.status = 'finished' THEN
+        CALL sp_recalculate_standings(NEW.season_id);
+        CALL sp_recalculate_suspensions_ie103(NEW.season_id);
+    END IF;
+END $$
+
 DELIMITER ;
 
 -- ============================================================================

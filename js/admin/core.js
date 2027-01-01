@@ -18,17 +18,7 @@ window.NHEAdmin = window.NHEAdmin || {};
     ticket_staff: "Nhân viên vé",
   };
 
-  // Ma trận phân quyền đúng mục 1 trong Quy trinh trang quan tri.md
-  const MENUS = [
-    { key: "system",      label: "Tài khoản & Sao lưu",  roles: ["admin"] },
-    { key: "seasons",     label: "Mùa giải & Duyệt đội", roles: ["btc"] },
-    { key: "teams",       label: "Đội & Đội hình",       roles: ["team_manager"] },
-    { key: "schedule",    label: "Lịch & Trọng tài",     roles: ["btc"] },
-    { key: "sales_setup", label: "Mở bán vé",            roles: ["btc"] },
-    { key: "ticketing",   label: "Bán vé & Soát vé",     roles: ["ticket_staff"] },
-    { key: "results",     label: "Diễn biến & Kết quả",  roles: ["official", "btc"] },
-    { key: "reports",     label: "Báo cáo & Tổng kết",   roles: ["btc"] },
-  ];
+  // Ma trận phân quyền nằm ở A.MENUS phía dưới (bám sát Mo_ta_giao_dien_IE103.md)
 
   const STANDS = [
     { code: "B", name: "Khán đài Bắc",  rows: 4, cols: 10, defaultPrice: 90000 },
@@ -80,6 +70,7 @@ window.NHEAdmin = window.NHEAdmin || {};
           shirtNo: n,
           name: `Cầu thủ ${t.code} ${n}`,
           age: 18 + ((t.id * 3 + n) % 14),
+          dob: `${2026 - (18 + ((t.id * 3 + n) % 14))}-06-15`,
           position: n === 1 ? "GK" : n <= 5 ? "DF" : n <= 9 ? "MF" : "FW",
         });
       }
@@ -245,7 +236,24 @@ window.NHEAdmin = window.NHEAdmin || {};
   A.STORE_KEY = STORE_KEY;
   A.SESSION_KEY = SESSION_KEY;
   A.ROLE_LABELS = ROLE_LABELS;
-  A.MENUS = MENUS;
+  // Menu tách riêng từng mục đúng theo "Mo_ta_giao_dien_IE103.md"
+  A.MENUS = [
+    { key: "users",        label: "Tài khoản",          roles: ["admin"] },
+    { key: "backup",       label: "Sao lưu",            roles: ["admin"] },
+    { key: "seasons",      label: "Mùa giải",           roles: ["btc"] },
+    { key: "review",       label: "Duyệt đội",          roles: ["btc"] },
+    { key: "schedule",     label: "Lịch và trọng tài", roles: ["btc"] },
+    { key: "sales_setup",  label: "Mở bán vé",          roles: ["btc"] },
+    { key: "confirm",      label: "Xác nhận kết quả",   roles: ["btc"] },
+    { key: "summary",      label: "Tổng kết",           roles: ["btc"] },
+    { key: "reports",      label: "Báo cáo",            roles: ["btc"] },
+    { key: "team_profile", label: "Hồ sơ đội",          roles: ["team_manager"] },
+    { key: "lineup",       label: "Đội hình",           roles: ["team_manager"] },
+    { key: "results",      label: "Diễn biến trận",     roles: ["official"] },
+    { key: "ticketing",    label: "Bán vé",             roles: ["ticket_staff"] },
+    { key: "refund",       label: "Hủy/hoàn vé",        roles: ["ticket_staff"] },
+    { key: "checkin",      label: "Soát vé",            roles: ["ticket_staff"] },
+  ];
   A.STANDS = STANDS;
   A.SEASON_STATUS_LABELS = SEASON_STATUS_LABELS;
   A.REG_STATUS_LABELS = REG_STATUS_LABELS;
@@ -305,6 +313,37 @@ window.NHEAdmin = window.NHEAdmin || {};
     el.textContent = msg;
     root.appendChild(el);
     setTimeout(() => el.remove(), 3500);
+  };
+
+  // Lỗi nhập liệu hiện ngay dưới ô sai
+  A.clearErrors = (form) => {
+    form.querySelectorAll(".field-error").forEach((e) => e.remove());
+    form.querySelectorAll(".invalid").forEach((e) => e.classList.remove("invalid"));
+  };
+  A.fieldError = (form, name, msg) => {
+    const input = form.querySelector(`[name="${name}"]`);
+    const div = document.createElement("div");
+    div.className = "field-error";
+    div.setAttribute("role", "alert");
+    div.textContent = msg;
+    if (input) {
+      input.classList.add("invalid");
+      (input.closest("label.field") || input.parentElement).appendChild(div);
+      if (input.focus) input.focus();
+    } else {
+      form.appendChild(div);
+    }
+    return false;
+  };
+
+  A.ageOf = (p) => {
+    if (!p.dob) return p.age;
+    const d = new Date(p.dob);
+    const n = new Date();
+    let a = n.getFullYear() - d.getFullYear();
+    const m = n.getMonth() - d.getMonth();
+    if (m < 0 || (m === 0 && n.getDate() < d.getDate())) a--;
+    return a;
   };
 
   A.logAudit = (action, detail) => {

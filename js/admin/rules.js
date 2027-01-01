@@ -24,8 +24,8 @@
     for (const p of teamPlayers) {
       if (shirts.has(p.shirtNo)) errors.push(`Trùng số áo #${p.shirtNo} trong đội.`);
       shirts.add(p.shirtNo);
-      if (p.age < season.minAge || p.age > season.maxAge) {
-        errors.push(`${p.name} (${p.age} tuổi) không nằm trong độ tuổi [${season.minAge}, ${season.maxAge}].`);
+      if (A.ageOf(p) < season.minAge || A.ageOf(p) > season.maxAge) {
+        errors.push(`${p.name} (${A.ageOf(p)} tuổi) không nằm trong độ tuổi [${season.minAge}, ${season.maxAge}].`);
       }
     }
 
@@ -40,6 +40,29 @@
     }
 
     return errors;
+  };
+
+  // M06: Kết quả kiểm tra chi tiết từng điều kiện của hồ sơ đội
+  A.registrationChecks = function (reg, season) {
+    const ps = reg.playerIds.map((id) => A.data.players.find((p) => p.id === id)).filter(Boolean);
+    const n = ps.length;
+    const dupShirt = ps.filter((p, i) => ps.findIndex((q) => q.shirtNo === p.shirtNo) === i ? false : true).map((p) => "#" + p.shirtNo);
+    const other = [];
+    for (const o of A.data.registrations) {
+      if (o.id === reg.id || o.seasonId !== season.id || o.status === "rejected") continue;
+      for (const pid of reg.playerIds) {
+        if (o.playerIds.includes(pid)) other.push(`${A.playerName(pid)} (đội ${A.teamName(o.teamId)})`);
+      }
+    }
+    const badAge = ps
+      .filter((p) => { const a = A.ageOf(p); return a < season.minAge || a > season.maxAge; })
+      .map((p) => `${p.name} (${A.ageOf(p)} tuổi)`);
+    return [
+      { label: `Số cầu thủ trong giới hạn [${season.minPlayers}–${season.maxPlayers}]`, ok: n >= season.minPlayers && n <= season.maxPlayers, detail: `Hiện có ${n} cầu thủ` },
+      { label: "Số áo không trùng trong đội", ok: !dupShirt.length, detail: dupShirt.length ? "Trùng: " + dupShirt.join(", ") : "Không trùng" },
+      { label: "Cầu thủ không thuộc hai đội cùng mùa", ok: !other.length, detail: other.length ? other.join("; ") : "Không có cầu thủ trùng" },
+      { label: `Đúng độ tuổi [${season.minAge}–${season.maxAge}]`, ok: !badAge.length, detail: badAge.length ? badAge.join("; ") : "Tất cả đạt" },
+    ];
   };
 
   // QT2: Sinh lịch vòng tròn nháp cho các đội đã được duyệt
@@ -145,7 +168,7 @@
       for (const rid of refIds) {
         const ref = A.data.referees.find((r) => r.id === rid);
         if (ref && (ref.city === homeCity || ref.city === awayCity)) {
-          errors.push(`Điều lệ cấm trọng tài cùng địa phương: ${ref.name} (${ref.city}).`);
+          errors.push(`Trọng tài cùng địa phương với đội: ${ref.name} (${ref.city}).`);
         }
       }
     }
@@ -157,7 +180,7 @@
       const gap = Math.abs(oMins - cMins);
 
       if (o.stadium === candidate.stadium && gap < 150) {
-        errors.push(`Trùng sân (${o.stadium}) với trận #${o.id} V${o.round} (${o.date} ${o.time}).`);
+        errors.push(`Sân đã có trận giờ này (trận #${o.id} V${o.round}, ${o.date} ${o.time}).`);
       }
 
       const sharesTeam =
@@ -168,16 +191,16 @@
 
       if (sharesTeam) {
         if (o.date === candidate.date) {
-          errors.push(`Một đội bị xếp 2 trận cùng ngày với trận #${o.id} (${A.teamName(o.homeId)} - ${A.teamName(o.awayId)}).`);
+          errors.push(`Đội đã đá trong ngày (trận #${o.id}: ${A.teamName(o.homeId)} - ${A.teamName(o.awayId)}).`);
         } else if (gap < 2880) {
-          errors.push(`Đội chưa đủ 2 ngày (48 giờ) nghỉ so với trận #${o.id} (${o.date} ${o.time}).`);
+          errors.push(`Đội chưa nghỉ đủ 2 ngày (so với trận #${o.id}, ${o.date} ${o.time}).`);
         }
       }
 
       const oRefs = Object.values(o.refs || {}).filter(Boolean).map(Number);
       const sharedRef = refIds.find((rid) => oRefs.includes(rid));
       if (sharedRef && gap < 150) {
-        errors.push(`Trùng trọng tài ${A.refName(sharedRef)} với trận #${o.id} (${o.date} ${o.time}).`);
+        errors.push(`Trùng giờ phân công: ${A.refName(sharedRef)} (trận #${o.id}, ${o.date} ${o.time}).`);
       }
     }
     return errors;
@@ -270,7 +293,7 @@
   };
 
   // QT5 & QT6: Tính bảng xếp hạng (Điểm -> Hiệu số -> Bàn thắng -> Điểm phạt thấp hơn)
-  A.computeStandings = function (seasonId) {
+  A.computeStandings = function (seasonId, matchFilter) {
     const disc = A.computeDiscipline(seasonId);
     const approvedIds = A.data.registrations
       .filter((r) => r.seasonId === seasonId && r.status === "approved")
@@ -293,7 +316,7 @@
       }
     }
 
-    const finished = A.data.matches.filter((m) => m.seasonId === seasonId && m.status === "finished");
+    const finished = A.data.matches.filter((m) => m.seasonId === seasonId && m.status === "finished" && (!matchFilter || matchFilter(m)));
     for (const m of finished) {
       if (!rows[m.homeId] || !rows[m.awayId]) continue;
       const h = rows[m.homeId];
@@ -312,6 +335,7 @@
   };
 
   A.recomputeMatchScore = function (match) {
+    if (match.scoreManual) return;
     let h = 0;
     let a = 0;
     for (const ev of match.events || []) {

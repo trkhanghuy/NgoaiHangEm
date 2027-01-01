@@ -50,7 +50,7 @@
     const openAt = String(fd.get("salesOpenAt") || "");
     const closeAt = String(fd.get("salesCloseAt") || "");
     if (openAt && closeAt && closeAt <= openAt) {
-      return A.toast("Thời gian đóng bán phải sau thời gian mở bán.", "err");
+      return A.fieldError(form, "salesCloseAt", "Thời gian đóng bán phải sau thời gian mở bán");
     }
     m.prices = {
       B: Number(fd.get("price_B")),
